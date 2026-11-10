@@ -1,0 +1,23 @@
+[opener]
+nvim = [
+  { run = 'nvim "$@"', block = true, desc = "Neovim" },
+]
+zen = [
+  { run = 'zen-browser "$@"', orphan = true, desc = "Zen" },
+]
+obsidian = [
+  { run = 'obsidian "obsidian://open?path=$(python3 -c "import sys,urllib.parse as u;print(u.quote(sys.argv[1]))" "$1")"', orphan = true, desc = "Obsidian" },
+]
+runsh = [
+  { run = 'bash "$1"; printf "\n[fim - Enter para voltar] "; read _', block = true, desc = "Executar" },
+]
+
+[open]
+prepend_rules = [
+  { url = "*.sh", use = [ "runsh", "nvim" ] },
+  { url = "*.md", use = [ "obsidian", "nvim" ] },
+  { mime = "image/*",         use = [ "zen" ] },
+  { mime = "application/pdf", use = [ "zen" ] },
+  { url = "*.{py,js,ts,jsx,tsx,rs,go,c,h,cpp,hpp,lua,java,rb,php,css,html,json,toml,yaml,yml,xml,sql,conf,ini}", use = [ "nvim" ] },
+  { mime = "text/*", use = [ "nvim" ] },
+]

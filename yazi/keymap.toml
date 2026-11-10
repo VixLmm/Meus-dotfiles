@@ -1,0 +1,6 @@
+
+[mgr]
+prepend_keymap = [
+  { on = [ "g", "o" ], run = "cd ~/obsidian", desc = "ir para obsidian" },
+  { on = [ "g", "f" ], run = "cd ~/Faculdade", desc = "Ir para faculdade" },
+]
