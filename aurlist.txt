@@ -11,4 +11,5 @@ playonlinux
 projectlibre
 proton-ge-custom-bin
 python-pyautogui
+sgdboop
 smem

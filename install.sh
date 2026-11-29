@@ -46,6 +46,14 @@ if [[ -f aurlist.txt ]]; then
     fi
 fi
 
+# 3b. Configs do sistema (/etc) guardadas em etc/ do repositório (ex.: v4l2loopback da webcam)
+if [[ -d etc ]]; then
+    log "Copiando configs de sistema para /etc"
+    while IFS= read -r -d '' f; do
+        sudo install -Dm644 "$f" "/$f"
+    done < <(find etc -type f -print0)
+fi
+
 # 4. Wallpapers (repositório separado, usado pelo wallpaper-picker)
 WALL_DIR="$HOME/Pictures/wallpapers"
 if [[ -d "$WALL_DIR/.git" ]]; then

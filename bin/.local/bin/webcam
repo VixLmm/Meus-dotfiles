@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# webcam — usa a Canon T2i (EOS 550D) como webcam via gphoto2, em /dev/video11 ("Canon T2i").
+# Uso: webcam   (Ctrl+C para parar)
+set -euo pipefail
+DEV=/dev/video11
+
+# O gvfs "sequestra" a câmera e causa "Could not claim the USB device"
+pkill -f gvfs-gphoto2 2>/dev/null || true
+
+# Normalmente criado no boot por /etc/modprobe.d/v4l2loopback.conf; cria na hora se faltar
+if [[ ! -e "$DEV" ]]; then
+    echo "Criando $DEV (pede a senha)..."
+    sudo v4l2loopback-ctl add -n "Canon T2i" -x 1 -b 2 "$DEV"
+fi
+
+if ! gphoto2 --auto-detect | grep -q Canon; then
+    echo "Câmera não detectada: ligue a T2i e conecte o USB." >&2
+    exit 1
+fi
+
+echo "Transmitindo em $DEV (1056x704 @ 25 fps). Ctrl+C para parar."
+gphoto2 --stdout --capture-movie \
+    | ffmpeg -hide_banner -loglevel error -i - -vcodec rawvideo -pix_fmt yuv420p -threads 0 -f v4l2 "$DEV"
