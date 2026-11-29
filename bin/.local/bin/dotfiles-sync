@@ -1,18 +1,33 @@
 #!/usr/bin/env bash
-# dotfiles-sync — commita e envia ~/dotfiles para o GitHub se algo mudou.
+# dotfiles-sync — commita e envia para o GitHub os repositórios abaixo, se algo mudou.
 # Rodado pelo dotfiles-sync.timer a cada 30 min; também pode ser chamado na mão.
-set -euo pipefail
-REPO="$HOME/dotfiles"
-cd "$REPO"
+set -uo pipefail
+
+REPOS=(
+    "$HOME/dotfiles"
+    "$HOME/Pictures/wallpapers"   # github.com/VixLmm/Wallpapers
+)
 
 # Listas de pacotes sempre atualizadas (usadas pelo install.sh)
-pacman -Qqen > pkglist.txt
-pacman -Qqem > aurlist.txt
+pacman -Qqen > "$HOME/dotfiles/pkglist.txt"
+pacman -Qqem > "$HOME/dotfiles/aurlist.txt"
 
-git add -A
-git diff --cached --quiet && exit 0   # nada mudou
+status=0
+for repo in "${REPOS[@]}"; do
+    [[ -d "$repo/.git" ]] || continue
+    cd "$repo" || continue
+    git add -A
+    git diff --cached --quiet && continue   # nada mudou neste repositório
 
-files=$(git diff --cached --name-only | head -10 | xargs -n1 basename | tr '\n' ' ')
-git commit -q -m "auto: $files"
-git pull --rebase -q || { notify-send "dotfiles-sync" "Conflito no pull, resolva na mão em ~/dotfiles"; exit 1; }
-git push -q || { notify-send "dotfiles-sync" "Push falhou (rode: gh auth status)"; exit 1; }
+    files=$(git diff --cached --name-only | head -10 | xargs -n1 basename | tr '\n' ' ')
+    git commit -q -m "auto: $files"
+    if ! git pull --rebase -q; then
+        notify-send "dotfiles-sync" "Conflito no pull em $repo, resolva na mão"
+        status=1; continue
+    fi
+    if ! git push -q; then
+        notify-send "dotfiles-sync" "Push falhou em $repo (rode: gh auth status)"
+        status=1
+    fi
+done
+exit $status

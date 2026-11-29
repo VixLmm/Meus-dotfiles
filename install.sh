@@ -13,7 +13,7 @@ DOTS="$HOME/dotfiles"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 # Pastas do repositório no formato Stow (pasta/.config/app/...). As que não existirem são puladas.
-STOW_PKGS=(hypr nvim waybar music-player rofi wallpaper-picker yazi kitty bin systemd wallpapers)
+STOW_PKGS=(hypr nvim waybar music-player rofi wallpaper-picker yazi kitty bin systemd)
 
 log()  { printf '\e[1;34m==>\e[0m %s\n' "$*"; }
 warn() { printf '\e[1;33m!!\e[0m  %s\n' "$*"; }
@@ -46,7 +46,18 @@ if [[ -f aurlist.txt ]]; then
     fi
 fi
 
-# 4. Backup do que conflitar + symlinks com Stow
+# 4. Wallpapers (repositório separado, usado pelo wallpaper-picker)
+WALL_DIR="$HOME/Pictures/wallpapers"
+if [[ -d "$WALL_DIR/.git" ]]; then
+    git -C "$WALL_DIR" pull --ff-only || warn "Não consegui atualizar os wallpapers"
+else
+    [[ -e "$WALL_DIR" ]] && mv "$WALL_DIR" "$WALL_DIR.bak-$(date +%s)"
+    log "Clonando wallpapers"
+    mkdir -p "$HOME/Pictures"
+    git clone https://github.com/VixLmm/Wallpapers.git "$WALL_DIR"
+fi
+
+# 5. Backup do que conflitar + symlinks com Stow
 for pkg in "${STOW_PKGS[@]}"; do
     if [[ ! -d "$pkg" ]]; then
         warn "Pulando '$pkg' (não existe no repositório)"
@@ -66,7 +77,7 @@ for pkg in "${STOW_PKGS[@]}"; do
 done
 [[ -d "$BACKUP" ]] && log "Arquivos antigos guardados em $BACKUP"
 
-# 5. Scripts executáveis e timer de auto-sync
+# 6. Scripts executáveis e timer de auto-sync
 [[ -d "$HOME/.local/bin" ]] && chmod +x "$HOME"/.local/bin/* 2>/dev/null || true
 if [[ -f "$HOME/.config/systemd/user/dotfiles-sync.timer" ]]; then
     log "Ativando o timer de auto-sync"
