@@ -1,5 +1,4 @@
 --  Window rules wiki https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- Street Fighter 6: forçar fullscreen
 
 hl.window_rule({
     match = { class = "^steam_app_1364780$" },
