@@ -1,0 +1,16 @@
+#!/bin/sh
+# Abre o Calcurse numa janela do kitty com wallpaper próprio.
+# Troque o caminho abaixo pela imagem que quiser.
+WALLPAPER="$HOME/Pictures/wallpapers/133.png"
+
+if [ -f "$WALLPAPER" ]; then
+  exec kitty --class agenda \
+    -o background_image="$WALLPAPER" \
+    -o background_image_layout=cscaled \
+    -o background_tint=0.85 \
+    -o background_opacity=1 \
+    calcurse
+else
+  echo "agenda: imagem não encontrada: $WALLPAPER" >&2
+  exec kitty --class agenda calcurse
+fi

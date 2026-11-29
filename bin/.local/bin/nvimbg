@@ -1,0 +1,16 @@
+#!/bin/sh
+# Abre o Neovim (via nvp, em ~/Programming) numa janela do kitty com wallpaper próprio.
+# Troque o caminho abaixo pela imagem que quiser.
+WALLPAPER="$HOME/Pictures/wallpapers/my-neighbor-totoro-sunflowers.png"
+
+if [ -f "$WALLPAPER" ]; then
+  exec kitty --class editor \
+    -o background_image="$WALLPAPER" \
+    -o background_image_layout=cscaled \
+    -o background_tint=0.9 \
+    -o background_opacity=1 \
+    "$HOME/.local/bin/nvp" "$@"
+else
+  echo "nvimbg: imagem não encontrada: $WALLPAPER" >&2
+  exec kitty --class editor "$HOME/.local/bin/nvp" "$@"
+fi
