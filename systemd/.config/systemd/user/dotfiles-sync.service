@@ -1,0 +1,6 @@
+[Unit]
+Description=Sincroniza ~/dotfiles com o GitHub
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/dotfiles-sync

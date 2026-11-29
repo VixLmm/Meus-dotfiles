@@ -1,0 +1,14 @@
+attackshark-x11
+brmodelo
+curseforge
+debtap
+drm_info-git
+minecraft-launcher
+obs-pipewire-audio-capture
+opensharkx11
+oracle-sqldeveloper
+playonlinux
+projectlibre
+proton-ge-custom-bin
+python-pyautogui
+smem
