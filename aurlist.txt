@@ -2,6 +2,8 @@ attackshark-x11
 brmodelo
 curseforge
 debtap
+deezer
+deezer-tui-bin
 drm_info-git
 minecraft-launcher
 obs-pipewire-audio-capture
