@@ -43,8 +43,12 @@ hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(launchPrefix .. BROWSER))
 hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
 hl.bind(mainMod .. "+ O",           hl.dsp.exec_cmd(launchPrefix .. OBSIDIAN))
 hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd("kitty -e yazi"))
-hl.bind(mainMod .. "+ N",           hl.dsp.exec_cmd("kitty -e /home/vix/.local/bin/nvp"))
+hl.bind(mainMod .. "+ N",           hl.dsp.exec_cmd("kitty -e /home/vix/.local/bin/nvimbg"))
 hl.bind(mainMod .. "+ SHIFT + N",   hl.dsp.exec_cmd("kitty -e nvim"))
+hl.bind(mainMod .. " + C",           hl.dsp.exec_cmd("/home/vix/.local/bin/agenda"))
+hl.bind(mainMod .. " + T",           hl.dsp.exec_cmd("sh -c '/home/vix/.cargo/bin/pomodoro-cli start --duration 25m --notify; pkill -SIGRTMIN+11 waybar'"))
+hl.bind(mainMod .. " + SHIFT + T",   hl.dsp.exec_cmd("sh -c '/home/vix/.cargo/bin/pomodoro-cli pause; pkill -SIGRTMIN+11 waybar'"))
+hl.bind(mainMod .. " + CONTROL + T", hl.dsp.exec_cmd("sh -c '/home/vix/.cargo/bin/pomodoro-cli stop; pkill -SIGRTMIN+11 waybar'"))
 ---------------------------
 ---- HARDWARE CONTROLS ----
 ---------------------------
@@ -82,8 +86,7 @@ hl.bind(mainMod .. " + CTRL + SHIFT + O ", hl.dsp.exec_cmd("ddcutil --noverify -
 ---- UTILITIES ----
 -------------------
 hl.bind(mainMod .. "+ALT + M", hl.dsp.exec_cmd("qs -p ~/.config/music-player/music ipc call music toggle"))
--- Screen Capture
-hl.bind("Print",     hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
+hl.bind(mainMod .. "+SHIFT + S",     hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m active -m output -o ~/Pictures/Screenshots"))
 -- Theming and Wallpaper
 hl.bind(mainMod .. "+ALT + W", hl.dsp.exec_cmd("qs -p ~/.config/wallpaper-picker ipc call wallpaper toggle"))

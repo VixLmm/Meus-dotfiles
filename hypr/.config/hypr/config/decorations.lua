@@ -3,7 +3,7 @@
 hl.config({
     general = {
         gaps_in = 8,
-        gaps_out = 3,
+        gaps_out =25,
         border_size = 0,
     },
     decoration = {

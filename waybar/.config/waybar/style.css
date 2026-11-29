@@ -188,3 +188,11 @@ tooltip label {
     margin: 3.5 2px;
 }
 
+/* Pomodoro (pomodoro-cli) */
+#custom-pomo {
+  margin-left: 7px;
+  font-weight: 900;
+}
+#custom-pomo.running  { color: #a6e3a1; }
+#custom-pomo.paused   { color: #f9e2af; }
+#custom-pomo.finished { color: #f38ba8; }

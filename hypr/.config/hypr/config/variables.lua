@@ -2,7 +2,7 @@ TERMINAL     = "kitty"
 BROWSER      = "zen-browser"
 LAUNCHER   = "rofi -show drun"
 OBSIDIAN = "obsidian"
-
+EDITOR = "neovim"
 -- Monitors
 MONITOR1 = "DP-1"
 MONITOR2 = "DP-3"

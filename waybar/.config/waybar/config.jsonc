@@ -18,6 +18,7 @@
 	"orientation": "inherit",
 	"modules": [
     "custom/clock",
+    "custom/pomo",
     "custom/separator#blank"
 	]
 },
@@ -156,6 +157,18 @@
   "interval": 2,
   "on-click": "playerctl play-pause"
 },
+
+  "custom/pomo": {
+    "format": "󰔛 {}",
+    "exec": "/home/vix/.cargo/bin/pomodoro-cli status --format json",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "/home/vix/.cargo/bin/pomodoro-cli start --duration 25m --notify; pkill -SIGRTMIN+11 waybar",
+    "on-click-middle": "/home/vix/.cargo/bin/pomodoro-cli pause; pkill -SIGRTMIN+11 waybar",
+    "on-click-right": "/home/vix/.cargo/bin/pomodoro-cli stop; pkill -SIGRTMIN+11 waybar",
+    "signal": 11,
+    "tooltip": false
+  },
 
   "custom/separator#blank": {
 	  "format": " ",

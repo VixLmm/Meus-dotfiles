@@ -187,14 +187,75 @@ map("n", "<leader>f", function()
   builtin.find_files({ cwd = vim.fn.getcwd() })
 end, { desc = "Buscar arquivos (pasta atual)" })
 
--- Leader fc: buscar arquivos apenas em ~/.config
--- (para limitar só ao nvim, troque por vim.fn.stdpath("config"))
+-- Leader fc: lista só os arquivos e pastas do seu HOME cujo nome começa com "."
+-- (.config, .bashrc, .gitconfig, .zshrc ...). Enter em arquivo abre o arquivo;
+-- Enter em pasta abre uma busca de arquivos dentro dela (ex.: .config).
 map("n", "<leader>fc", function()
-  builtin.find_files({
-    cwd = vim.fn.expand("~/.config"),
-    hidden = true,
-  })
-end, { desc = "Buscar arquivos em ~/.config" })
+  local pickers = require("telescope.pickers")
+  local finders = require("telescope.finders")
+  local conf = require("telescope.config").values
+  local actions = require("telescope.actions")
+  local action_state = require("telescope.actions.state")
+
+  local home = vim.fn.expand("~")
+  local entries = {}
+  local handle = (vim.uv or vim.loop).fs_scandir(home)
+  while handle do
+    local name = (vim.uv or vim.loop).fs_scandir_next(handle)
+    if not name then
+      break
+    end
+    if name:sub(1, 1) == "." then
+      local path = home .. "/" .. name
+      table.insert(entries, { name = name, path = path, is_dir = vim.fn.isdirectory(path) == 1 })
+    end
+  end
+
+  -- pastas primeiro, depois por ordem alfabética
+  table.sort(entries, function(a, b)
+    if a.is_dir ~= b.is_dir then
+      return a.is_dir
+    end
+    return a.name < b.name
+  end)
+
+  pickers
+    .new({}, {
+      prompt_title = "Dotfiles (~)",
+      finder = finders.new_table({
+        results = entries,
+        entry_maker = function(e)
+          return {
+            value = e,
+            display = e.name .. (e.is_dir and "/" or ""),
+            ordinal = e.name,
+          }
+        end,
+      }),
+      sorter = conf.generic_sorter({}),
+      attach_mappings = function(prompt_bufnr)
+        actions.select_default:replace(function()
+          local sel = action_state.get_selected_entry()
+          actions.close(prompt_bufnr)
+          if not sel then
+            return
+          end
+          if sel.value.is_dir then
+            builtin.find_files({
+              prompt_title = sel.value.name,
+              cwd = sel.value.path,
+              hidden = true,
+              file_ignore_patterns = { "%.git/" },
+            })
+          else
+            vim.cmd("edit " .. vim.fn.fnameescape(sel.value.path))
+          end
+        end)
+        return true
+      end,
+    })
+    :find()
+end, { desc = "Dotfiles do HOME (nomes com .)" })
 
 -- Leader fh: buscar arquivos no PC todo (a partir do HOME)
 -- Para varrer o disco inteiro, troque cwd por "/" (bem mais lento).
@@ -265,6 +326,27 @@ map("n", "<leader>nn", function()
 end, { desc = "Alternar linha relativa" })
 
 ----------------------------------------------------------------------
+-- Tabs e splits
+-- <leader>t  = nova tab (vazia)
+-- Ctrl+Tab / Ctrl+Shift+Tab = próxima / anterior tab
+-- Ctrl+L = divide a tela: o arquivo atual fica ao lado de outro (abre a busca
+--          de arquivos para você escolher o segundo)
+-- A barra de tabs aparece sozinha quando existe mais de uma tab.
+----------------------------------------------------------------------
+map("n", "<leader>t", "<cmd>tabnew<CR>", { desc = "Nova tab" })
+
+-- ATENÇÃO: Ctrl+Tab só chega ao nvim se o terminal enviar essa tecla de forma
+-- distinta (kitty, wezterm e ghostty enviam; a maioria dos outros não).
+map("n", "<C-Tab>", "<cmd>tabnext<CR>", { desc = "Próxima tab" })
+map("n", "<C-S-Tab>", "<cmd>tabprevious<CR>", { desc = "Tab anterior" })
+
+-- Ctrl+L normalmente só redesenha a tela; aqui ele divide a janela na vertical.
+map("n", "<C-l>", function()
+  vim.cmd("vsplit")
+  builtin.find_files({ cwd = vim.fn.getcwd() })
+end, { desc = "Abrir outro arquivo ao lado" })
+
+----------------------------------------------------------------------
 -- Git
 ----------------------------------------------------------------------
 map("n", "<leader>gs", "<cmd>Git<CR>", { desc = "Git status (fugitive)" })
@@ -296,7 +378,7 @@ vim.opt.termguicolors = true
 
 local theme_file = vim.fn.stdpath("data") .. "/colorscheme.txt"
 local default_theme = "catppuccin"
-local transparent = true -- começa transparente; <leader>tt alterna
+local transparent = true -- fundo transparente sempre ligado (troque para false para desligar)
 
 local transparent_groups = {
   "Normal", "NormalNC", "NormalFloat", "FloatBorder", "SignColumn",
@@ -356,16 +438,6 @@ map("n", "<leader>p", function()
   builtin.colorscheme({ enable_preview = true })
 end, { desc = "Seletor de temas" })
 
--- Leader tt: liga/desliga a transparência
-map("n", "<leader>tt", function()
-  transparent = not transparent
-  if transparent then
-    apply_transparency()
-  elseif vim.g.colors_name then
-    vim.cmd.colorscheme(vim.g.colors_name) -- recarrega o tema com o fundo original
-  end
-end, { desc = "Alternar transparência" })
-
 ----------------------------------------------------------------------
 -- Leader r: renomeia (ou move) o arquivo atual
 -- Recusa se houver alterações não salvas, para não gravar nada sem você pedir.
@@ -418,8 +490,8 @@ end, { desc = "Renomear arquivo" })
 
 ----------------------------------------------------------------------
 -- LSP (Neovim 0.11+)
--- Atalhos que o próprio Neovim já cria quando um servidor conecta:
---   K = documentação   grn = renomear símbolo   gra = ações de código
+-- Atalhos que o próprio Neovim já cria quandonum servidor conecta:
+--   K = documentação   grn = renimear símbolo   gra = ações de código
 --   grr = referências  gri = implementação      <C-s> = assinatura (modo insert)
 ----------------------------------------------------------------------
 if has_011 then

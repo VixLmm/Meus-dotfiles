@@ -1,6 +1,6 @@
--- Window rules wiki https://wiki.hypr.land/Configuring/Basics/Window-Rules/
+--  Window rules wiki https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- Street Fighter 6: forçar fullscreen
---
+
 hl.window_rule({
     match = { class = "^steam_app_1364780$" },
     fullscreen = true,
@@ -22,7 +22,7 @@ hl.window_rule({
 
 -- Gaming
 local gamingApps = "^(steam_app.*|gamescope)$"
-local gamingWorkspace = "name:gaming"
+local gamingWorkspace = "6"
 
 hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
 hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
@@ -123,9 +123,15 @@ hl.window_rule({
 })
 
 -- Custom 
+-- Discord e Salinha -> workspace 2 (fica no MONITOR2 / DP-3, ver workspaces.lua)
 hl.window_rule({
-    name = "discord-monitor-2",
-    match = {class = "discord"},
-    monitor = "DP-3",
+    name = "discord-ws2",
+    match = { class = "^(discord)$" },
+    workspace = "2",
+})
+hl.window_rule({
+    name = "salinha-ws2",
+    match = { class = "(?i)^(.*salinha.*)$" },
+    workspace = "2",
 })
 hl.layer_rule({ name = "music-player-glass", match = { namespace = "music-player" }, blur = true, ignore_alpha = 0.05, no_anim = true })
