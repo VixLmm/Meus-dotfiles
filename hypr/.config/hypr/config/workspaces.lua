@@ -5,7 +5,7 @@ hl.workspace_rule({ workspace = "2", monitor = MONITOR2, default = true, persist
 hl.workspace_rule({ workspace = "3", monitor = MONITOR2, default = true, persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = MONITOR1, default = true, persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = MONITOR1, default = true, persistent = true })
-hl.workspace_rule({ workspace = "6", monitor = MONITOR1 }) -- gaming (ver windowrules.lua)
+hl.workspace_rule({ workspace = "6", monitor = MONITOR1, persistent = true }) -- jogos (ver windowrules.lua)
 
 -- For other layouts such as scrolling, see example below
 -- hl.workspace_rule({ workspace = "1", monitor = MONITOR1, default = true, persistent = true, layout = scroling })
