@@ -1,0 +1,7 @@
+# ~/.config/yazi/theme.toml  (junto com o [mode] que você já tem)
+[icon]
+prepend_dirs = [
+  { name = "obsidian",  text = "\ue6bb",     fg = "magenta" },
+  { name = "Games"   , text  = "\U000F02B4", fg = "red" },
+  {name = "Programming", text = "\uf120",    fg = "yellow" },
+]

@@ -12,8 +12,11 @@ hl.config({
         active_opacity = 1,
         inactive_opacity = 1,
         fullscreen_opacity = 1,
-        blur = {
-            passes = 1,
-        },
+	blur = {
+	    enabled = true,
+	    passes = 2,
+	    brightness = 0.75,
+	    noise = 0,
+},
     },
 })

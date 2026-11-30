@@ -8,7 +8,7 @@ if [ -f "$WALLPAPER" ]; then
     -o background_image="$WALLPAPER" \
     -o background_image_layout=cscaled \
     -o background_tint=0.9 \
-    -o background_opacity=1 \
+    -o background_opacity=0.5\
     "$HOME/.local/bin/nvp" "$@"
 else
   echo "nvimbg: imagem não encontrada: $WALLPAPER" >&2

@@ -82,7 +82,7 @@ require("lazy").setup({
     lazy = false,
     build = ":TSUpdate",
     config = function()
-      local langs = { "python", "c", "java", "javascript", "css", "html" }
+      local langs = { "python", "c", "java", "javascript", "css", "html", "markdown", "markdown_inline" }
 
       if vim.fn.has("nvim-0.11") == 0 or vim.fn.executable("tree-sitter") == 0 then
         vim.notify(
@@ -166,6 +166,14 @@ require("lazy").setup({
       keymap = { preset = "super-tab" }, -- Tab aceita a sugestão
       sources = { default = { "lsp", "path", "snippets", "buffer" } },
     },
+  },
+
+  -- Markdown renderizado dentro do nvim (tabelas, títulos, checkboxes)
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    ft = { "markdown" },
+    opts = {},
   },
 })
 

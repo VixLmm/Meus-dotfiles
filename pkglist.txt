@@ -145,6 +145,7 @@ mkinitcpio
 modemmanager
 mpc
 mpd-mpris
+mpv
 mtools
 mtr
 nano
@@ -264,6 +265,7 @@ xl2tpd
 yay
 yazi
 ydotool
+yt-dlp
 zen-browser-bin
 zerotier-one
 zip
