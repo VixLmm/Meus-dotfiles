@@ -4,6 +4,13 @@ curseforge
 debtap
 deezer
 drm_info-git
+elephant-bin
+elephant-calc-bin
+elephant-desktopapplications-bin
+elephant-files-bin
+elephant-runner-bin
+elephant-websearch-bin
+elephant-windows-bin
 minecraft-launcher
 obs-pipewire-audio-capture
 opensharkx11

@@ -248,6 +248,7 @@ virt-viewer
 vivaldi
 vlc-plugins-all
 vulkan-radeon
+walker
 waybar
 waydroid
 waypaper
