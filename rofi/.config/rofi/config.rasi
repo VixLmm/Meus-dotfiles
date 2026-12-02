@@ -1,41 +1,54 @@
-// Config //
+// Config //  (estilo Anyrun, paleta Catppuccin Mocha)
 configuration {
     modi:                        "drun,filebrowser,window,run";
-    show-icons:                  false;
-    display-drun:                "";
-    display-run:                 "";
-    display-filebrowser:         "";
-    display-window:              "";
-    drun-display-format:         "{name}";
+    show-icons:                  true;
+    display-drun:                "";
+    display-run:                 "";
+    display-filebrowser:         "";
+    display-window:              "";
+    drun-display-format:         "{name}\n<span size='small' alpha='60%'>{comment}</span>";
     window-format:               "{w}{t}";
-    font:                        "JetBrainsMono Nerd Font Mono";
+    font:                        "JetBrainsMono Nerd Font Mono 13";
     icon-theme:                  "Tela-circle-dracula";
 }
 
 @theme "~/.config/rofi/themes/theme.rasi"
 
+// Cores (iguais ao style.css do Anyrun) //
+* {
+    bg:                          #1e1e2ef2;
+    bg-input:                    #181825ff;
+    bg-select:                   #313244ff;
+    fg:                          #cdd6f4ff;
+    fg-input:                    #f38ba8ff;
+    accent:                      #cba6f7ff;
+}
+
 
 // Main //
 window {
-    height:                      37em;
-    width:                       49em;
+    location:                    north;
+    anchor:                      north;
+    y-offset:                    300px;
+    width:                       700px;
     transparency:                "real";
     fullscreen:                  false;
     enabled:                     true;
     cursor:                      "default";
     spacing:                     0em;
-    padding:                     0em;
-    border-color:                @main-br;
-    background-color:            @main-bg;
+    padding:                     12px;
+    border:                      2px;
+    border-radius:               14px;
+    border-color:                @accent;
+    background-color:            @bg;
 }
 mainbox {
     enabled:                     true;
-    spacing:                     0em;
+    spacing:                     8px;
     padding:                     0em;
     orientation:                 vertical;
-    children:                    [ "inputbar" , "listbox" ];
+    children:                    [ "inputbar" , "listview" ];
     background-color:            transparent;
-    //background-image:            url("~/.config/swww/wall.blur", height);
 }
 
 
@@ -43,106 +56,60 @@ mainbox {
 inputbar {
     enabled:                     true;
     spacing:                     10px;
-    padding:                     1.2em;
-    children:                    [ "textbox-prompt-colon", "entry" ];
-    background-color:            @main-bg;
-    // background-image:            url("~/.config/swww/wall.rofi", width);
+    padding:                     12px;
+    border-radius:               8px;
+    children:                    [ "entry" ];
+    background-color:            @bg-input;
 }
-
-textbox-prompt-colon {
-    enabled:                     false;
-    expand:                      false;
-    str:                         "test";
-    background-color:            inherit;
-    text-color:                  inherit;
-}
-
 entry {
-    border-radius:               0em;
-    border:                      1px;
-    border-color:                #EAB2C2;
     enabled:                     true;
+    border:                      0px;
+    padding:                     0em;
     spacing:                     0em;
-    padding:                     0.8em;
-    text-color:                  #83A3BB;
-    //61382D
+    text-color:                  @fg-input;
     background-color:            transparent;
-    placeholder:                 "looking for something...?";
-    placeholder-color:           #83A3BB;
+    placeholder:                 "Search...";
+    placeholder-color:           #cdd6f480;
     cursor:                      text;
 }
 
+
 // Lists //
-listbox {
-    padding:                     1.15em;
-    spacing:                     0em;
-    orientation:                 horizontal;
-    children:                    [ "listview"];
-    background-color:            @main-bg;
-}
 listview {
-    padding:                     0em;
-    spacing:                     0em;
     enabled:                     true;
+    padding:                     0em;
+    spacing:                     4px;
     columns:                     1;
-    lines:                       10;
+    lines:                       3;
     cycle:                       true;
     dynamic:                     true;
     scrollbar:                   false;
     layout:                      vertical;
     reverse:                     false;
-    fixed-height:                true;
+    fixed-height:                false;
     fixed-columns:               true;
     cursor:                      "default";
     background-color:            transparent;
-    text-color:                  @main-fg;
-}
-
-
-// Modes //
-mode-switcher {
-    orientation:                 vertical;
-    width:                       1em;
-    enabled:                     false;
-    padding:                     1.5em;
-    spacing:                     1.5em;
-    background-color:            transparent;
-}
-button {
-    cursor:                      pointer;
-    vertical-align:              0.50;
-    horizontal-align:            0.45;
-    border-radius:               2em;
-    background-color:            @main-bg;
-    text-color:                  @main-fg;
-}
-button selected {
-    background-color:            @main-fg;
-    text-color:                  @main-bg;
+    text-color:                  @fg;
 }
 
 
 // Elements //
 element {
     enabled:                     true;
-    spacing:                     0em;
-    padding:                     0.2em;
+    spacing:                     14px;
+    padding:                     10px 14px;
+    border-radius:               8px;
     cursor:                      pointer;
     background-color:            transparent;
-    text-color:                  #EBDDBC;
-}
-@media(max-aspect-ratio: 1.8) {
-    element {
-        orientation:             vertical;
-    }
+    text-color:                  @fg;
 }
 element selected.normal {
-    background-color:            #EAB2C2;
-    text-color:                  #1B1E25;
-    border-radius:		 0px;
+    background-color:            @bg-select;
+    text-color:                  @accent;
 }
 element-icon {
-    size:                        2.1em;
+    size:                        2.4em;
     cursor:                      inherit;
     background-color:            transparent;
     text-color:                  inherit;
@@ -153,6 +120,6 @@ element-text {
     cursor:                      inherit;
     background-color:            transparent;
     text-color:                  inherit;
-    padding: 	         	 0.7em;
+    markup:                      true;
+    padding:                     0em;
 }
-
