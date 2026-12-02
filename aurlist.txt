@@ -1,3 +1,4 @@
+anyrun
 attackshark-x11
 brmodelo
 curseforge
