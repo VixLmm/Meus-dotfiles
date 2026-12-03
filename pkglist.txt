@@ -100,6 +100,7 @@ heroic-games-launcher
 hwdetect
 hwinfo
 hyprland
+hyprpolkitagent
 hyprpwcenter
 hyprshot
 hyprsunset
