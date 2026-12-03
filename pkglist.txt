@@ -19,6 +19,8 @@ brave-origin-bin
 btop
 btrfs-assistant
 btrfs-progs
+cachyos-eac-grub-hook
+cachyos-eac-signing-key
 cachyos-fish-config
 cachyos-gaming-applications
 cachyos-gaming-meta
@@ -124,6 +126,7 @@ libratbag
 libreoffice-fresh
 libretro-melonds
 linux-cachyos
+linux-cachyos-eac
 linux-cachyos-headers
 linux-cachyos-lts
 linux-cachyos-lts-headers
@@ -212,6 +215,8 @@ rpm-tools
 rsync
 rust
 s-nail
+sbctl
+sbsigntools
 scrcpy
 sg3_utils
 shelly
@@ -223,8 +228,10 @@ stow
 sudo
 swtpm
 sysfsutils
+systemd-boot-cachyos-signed
 telegram-desktop
 texinfo
+tpm2-tools
 tree-sitter-cli
 ttf-bitstream-vera
 ttf-dejavu
