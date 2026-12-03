@@ -67,6 +67,7 @@ e2fsprogs
 edk2-ovmf
 efibootmgr
 efitools
+epic-games-launcher-bin
 ethtool
 exfatprogs
 f2fs-tools
@@ -204,7 +205,6 @@ qemu-full
 qpwgraph
 qt6-wayland
 quickshell
-r8168-dkms
 realtime-privileges
 rebuild-detector
 reflector
