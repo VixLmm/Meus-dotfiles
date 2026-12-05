@@ -254,7 +254,6 @@ ventoy-bin
 vim
 virt-manager
 virt-viewer
-vivaldi
 vlc-plugins-all
 vulkan-radeon
 walker

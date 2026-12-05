@@ -4,6 +4,7 @@ brmodelo
 curseforge
 debtap
 deezer
+discover-overlay
 drm_info-git
 elephant-bin
 elephant-calc-bin
