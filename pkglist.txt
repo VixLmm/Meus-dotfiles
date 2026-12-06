@@ -117,6 +117,7 @@ jq
 kdeconnect
 kdenlive
 kitty
+krita
 less
 lib32-gamemode
 lib32-mesa
