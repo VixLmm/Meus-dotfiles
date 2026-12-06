@@ -81,6 +81,7 @@ fsarchiver
 gamemode
 gamescope
 gammastep
+gdu
 git
 git-filter-repo
 github-cli
