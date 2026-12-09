@@ -62,6 +62,13 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("rmpc prev"))
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"))
 
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+-- SUPER+SHIFT+M: deafen no Discord (aparece para os outros) + mudo no áudio do Salinha.
+-- Manda Ctrl+Shift+D (atalho padrão "Ativar/desativar ensurdecer" do Discord) direto para a janela dele,
+-- mesmo sem foco.
+hl.bind(mainMod .. " + SHIFT + M", function()
+    hl.dispatch(hl.dsp.send_shortcut({ mods = "Ctrl+Shift", key = "D", window = "class:^(discord)$" }))
+    hl.dispatch(hl.dsp.exec_cmd("~/.local/bin/mute-app -q salinha"))
+end)
 
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
 

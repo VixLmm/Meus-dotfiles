@@ -13,6 +13,7 @@ elephant-files-bin
 elephant-runner-bin
 elephant-websearch-bin
 elephant-windows-bin
+evhz-git
 minecraft-launcher
 obs-pipewire-audio-capture
 opensharkx11

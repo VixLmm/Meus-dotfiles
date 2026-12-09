@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# mute-app — liga/desliga o mudo do ÁUDIO (saída) de apps específicos, sem mexer no resto.
+# Uso: mute-app [-q] [regex]     (padrão: discord|salinha; -q = sem aviso quando não há áudio)
+# Só afeta apps que estão com áudio aberto no momento (ex.: numa call).
+set -uo pipefail
+quiet=0
+if [[ "${1:-}" == "-q" ]]; then quiet=1; shift; fi
+pattern="${1:-discord|salinha}"
+
+ids=$(pactl -f json list sink-inputs | jq -r --arg p "$pattern" '
+  .[] | select(
+      ((.properties["application.name"] // "")           | test($p; "i")) or
+      ((.properties["application.process.binary"] // "") | test($p; "i"))
+  ) | .index')
+
+if [[ -z "$ids" ]]; then
+    (( quiet )) && exit 0
+    notify-send -t 1500 "mute-app" "Nenhum áudio de '$pattern' aberto agora"
+    exit 0
+fi
+
+# Decide pelo estado do primeiro: se ele está mudo, desmuta todos; senão, muta todos
+first=$(head -n1 <<< "$ids")
+muted=$(pactl -f json list sink-inputs | jq -r --argjson i "$first" '.[] | select(.index == $i) | .mute')
+[[ "$muted" == "true" ]] && target=0 || target=1
+
+while read -r id; do pactl set-sink-input-mute "$id" "$target"; done <<< "$ids"
+
+if [[ $target == 1 ]]; then
+    notify-send -t 1500 "Discord / Salinha" "🔇 Som desligado"
+else
+    notify-send -t 1500 "Discord / Salinha" "🔊 Som ligado"
+fi
