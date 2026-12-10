@@ -3,14 +3,11 @@
   "layer": "top",
   "position": "top",
   "spacing": 0,
-  "height": 46,
-  "border-radius": 25,
-  "margin-right": 10,
-  "margin-left": 10,
-  "margin-top": 2,
-  "modules-left": [ ],
-  "modules-center": [ "hyprland/workspaces","group/center2"],
-  "modules-right": [ ],
+  "height": 30,
+  // Barra de ponta a ponta: workspaces | hora e data | pomodoro e bandeja
+  "modules-left": [ "hyprland/workspaces" ],
+  "modules-center": [ "custom/clock" ],
+  "modules-right": [ "custom/pomo", "tray" ],
 
 // GROUPS MODULE
 
