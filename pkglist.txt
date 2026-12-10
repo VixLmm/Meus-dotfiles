@@ -233,6 +233,7 @@ sudo
 swtpm
 sysfsutils
 systemd-boot-cachyos-signed
+tailscale
 telegram-desktop
 texinfo
 tpm2-tools
