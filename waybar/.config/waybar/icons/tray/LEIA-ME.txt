@@ -1,0 +1,4 @@
+Coloque aqui os ícones personalizados da bandeja (PNG ou SVG, de preferência 16x16 ou SVG).
+Depois aponte para eles em ~/.config/waybar/modules/tray.jsonc, na opção "icons":
+    "discord": "$HOME/.config/waybar/icons/tray/discord.svg"
+E recarregue a barra:  pkill -SIGUSR2 waybar

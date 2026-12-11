@@ -1,0 +1,28 @@
+{
+	"tray": {
+		"icon-size": 16,
+		"spacing": 8,
+		"cursor": true,
+
+		// Troca o ícone de cada app da bandeja.
+		// Chave  = ID do app (veja com o comando busctl que o Claude passou).
+		// Valor  = caminho de um arquivo PNG/SVG, OU nome de um ícone do tema, OU false (esconde).
+		// Ícones da Nerd Font NÃO funcionam aqui: tem que ser arquivo de imagem.
+		// Para ativar uma linha, apague o "//" do começo dela.
+		"icons": {
+			// IDs reais da sua bandeja: discord_status_icon_1 e Salinha_status_icon_1
+			// O "*" cobre o número do fim, que pode mudar quando o app reabre.
+			"discord_status_icon_*": "/usr/share/icons/Papirus/16x16/panel/discord-tray.svg"
+			// "Salinha_status_icon_*": "$HOME/.config/waybar/icons/tray/salinha.svg",
+			// "steam":     "$HOME/.config/waybar/icons/tray/steam.svg",
+			// "spotify":   "spotify-indicator",   // nome de ícone de um tema (ex.: Papirus)
+			// "nm-applet": false                  // esconde o ícone
+		}
+
+		// Esconde itens pelo nome/ID/título (basta conter o texto):
+		// "ignore-list": ["kdeconnect"],
+
+		// Ordem: número maior fica mais à direita:
+		// "orders": { "steam": 1, "discord": 2 }
+	}
+}
