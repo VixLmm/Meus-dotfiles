@@ -177,6 +177,7 @@ opencl-mesa
 openssh
 os-prober
 pacman-contrib
+papirus-icon-theme
 parsec-bin
 paru
 pavucontrol
