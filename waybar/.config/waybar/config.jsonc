@@ -60,10 +60,7 @@
 		"group/pulseaudio",
 
 		"custom/left#bg_2",
-		"backlight",
-
 		"custom/left#bg_3",
-		"battery",
 		"custom/left_inverse#bg_3"
 
 	]
